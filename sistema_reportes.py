@@ -15,4 +15,76 @@ class SistemaReportesAcademico:
         self.materias_aprobadas.append(datos[4])
         self.carreras.append(datos[5])
         return "Datos registrados exitosamente."
-    
+    def ordenar_por_codigo_estudiantil_burbuja(self):
+        n = len(self.codigos_estudiantiles)
+        for i in range(n):
+            for j in range(0, n-i-1):
+                if self.codigos_estudiantiles[j] > self.codigos_estudiantiles[j+1]:
+                    # Intercambiar en todas las listas
+                    self.codigos_estudiantiles[j], self.codigos_estudiantiles[j+1] = self.codigos_estudiantiles[j+1], self.codigos_estudiantiles[j]
+                    self.nombres_estudiantes[j], self.nombres_estudiantes[j+1] = self.nombres_estudiantes[j+1], self.nombres_estudiantes[j]
+                    self.promedios_academicos[j], self.promedios_academicos[j+1] = self.promedios_academicos[j+1], self.promedios_academicos[j]
+                    self.numero_materias_aprobadas[j], self.numero_materias_aprobadas[j+1] = self.numero_materias_aprobadas[j+1], self.numero_materias_aprobadas[j]
+                    self.materias_aprobadas[j], self.materias_aprobadas[j+1] = self.materias_aprobadas[j+1], self.materias_aprobadas[j]
+                    self.carreras[j], self.carreras[j+1] = self.carreras[j+1], self.carreras[j]
+        return "Datos ordenados por código estudiantil exitosamente."
+    def ordenar_por_promedio_academico_mezcla(self):
+        def merge_sort(indices):
+            if len(indices) > 1:
+                mid = len(indices) // 2
+                L = indices[:mid]
+                R = indices[mid:]
+
+                merge_sort(L)
+                merge_sort(R)
+
+                i = j = k = 0
+
+                while i < len(L) and j < len(R):
+                    if self.promedios_academicos[L[i]] < self.promedios_academicos[R[j]]:
+                        indices[k] = L[i]
+                        i += 1
+                    else:
+                        indices[k] = R[j]
+                        j += 1
+                    k += 1
+
+                while i < len(L):
+                    indices[k] = L[i]
+                    i += 1
+                    k += 1
+
+                while j < len(R):
+                    indices[k] = R[j]
+                    j += 1
+                    k += 1
+
+        indices = list(range(len(self.promedios_academicos)))
+        merge_sort(indices)
+
+        self.codigos_estudiantiles = [self.codigos_estudiantiles[i] for i in indices]
+        self.nombres_estudiantes = [self.nombres_estudiantes[i] for i in indices]
+        self.promedios_academicos = [self.promedios_academicos[i] for i in indices]
+        self.numero_materias_aprobadas = [self.numero_materias_aprobadas[i] for i in indices]
+        self.materias_aprobadas = [self.materias_aprobadas[i] for i in indices]
+        self.carreras = [self.carreras[i] for i in indices]
+
+        return "Datos ordenados por promedio académico exitosamente."
+    def buscar_por_codigo_estudiantil_binaria(self, codigo: str):
+        left, right = 0, len(self.codigos_estudiantiles) - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if self.codigos_estudiantiles[mid] == codigo:
+                return {
+                    "Código Estudiantil": self.codigos_estudiantiles[mid],
+                    "Nombre del Estudiante": self.nombres_estudiantes[mid],
+                    "Promedio Académico": self.promedios_academicos[mid],
+                    "Número de Materias Aprobadas": self.numero_materias_aprobadas[mid],
+                    "Materias Aprobadas": self.materias_aprobadas[mid],
+                    "Carrera": self.carreras[mid]
+                }
+            elif self.codigos_estudiantiles[mid] < codigo:
+                left = mid + 1
+            else:
+                right = mid - 1
+        return "Código estudiantil no encontrado."
