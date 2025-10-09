@@ -1,4 +1,21 @@
 from sistema_reportes import SistemaReportesAcademico
+import os
+def refrescar_pantalla():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def presentar_en_tablas(datos: list[dict]):
+    if not datos:
+        print("No hay datos para mostrar.")
+        return
+
+    # Imprimir la cabecera
+    cabecera = " | ".join(datos[0].keys())
+    print(cabecera)
+    print("-" * len(cabecera))
+
+    # Imprimir las filas
+    for fila in datos:
+        print(" | ".join(str(valor).center(20) for valor in fila.values()))
 
 def main():
     sistema = SistemaReportesAcademico()
@@ -17,7 +34,7 @@ def main():
         print("11. Salir")
 
         opcion = input("Seleccione una opción: ")
-
+        refrescar_pantalla()
         if opcion == '1':
             codigo = input("Ingrese el código estudiantil: ")
             nombre = input("Ingrese el nombre del estudiante: ")
@@ -29,7 +46,7 @@ def main():
             print(sistema.registrar_datos_estudiante(datos))
 
         elif opcion == '2':
-            print(sistema.mostrar_todos_estudiantes())
+            presentar_en_tablas(sistema.mostrar_todos_estudiantes())
 
         elif opcion == '3':
             print(sistema.ordenar_por_codigo_estudiantil_burbuja())
@@ -62,6 +79,8 @@ def main():
         elif opcion == '11':
             print("Saliendo del programa.")
             break
+    input("Presione Enter para continuar...")
+
 
 if __name__ == "__main__":
     main()
