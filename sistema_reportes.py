@@ -88,3 +88,39 @@ class SistemaReportesAcademico:
             else:
                 right = mid - 1
         return "Código estudiantil no encontrado."
+    def buscar_por_nombre(self, nombre: str): 
+        for i, nom in enumerate(self.nombres_estudiantes):
+            if nom.lower() == nombre.lower():
+                return {
+                    "Código Estudiantil": self.codigos_estudiantiles[i],
+                    "Nombre del Estudiante": self.nombres_estudiantes[i],
+                    "Promedio Académico": self.promedios_academicos[i],
+                    "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
+                    "Materias Aprobadas": self.materias_aprobadas[i],
+                    "Carrera": self.carreras[i]
+                }
+        return "Nombre del estudiante no encontrado."
+    def mostrar_todos_estudiantes(self):
+        estudiantes = []
+        for i in range(len(self.codigos_estudiantiles)):
+            estudiantes.append({
+                "Código Estudiantil": self.codigos_estudiantiles[i],
+                "Nombre del Estudiante": self.nombres_estudiantes[i],
+                "Promedio Académico": self.promedios_academicos[i],
+                "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
+                "Materias Aprobadas": self.materias_aprobadas[i],
+                "Carrera": self.carreras[i]
+            })
+        return estudiantes
+    def validar_codigo_estudiantil(self, codigo: str):
+        return codigo.isdigit() and len(codigo) == 8
+    def validar_nombre_estudiante(self, nombre: str):
+        return all(c.isalpha() or c.isspace() for c in nombre) and len(nombre) > 0
+    def validar_promedio_academico(self, promedio: float):
+        return 0.0 <= promedio <= 5.0
+    def validar_numero_materias_aprobadas(self, numero: int):
+        return numero >= 0
+    def validar_materias_aprobadas(self, materias: list):
+        return all(isinstance(materia, str) and len(materia) > 0 for materia in materias)
+    def validar_carrera(self, carrera: str):
+        return carrera in ["Ingeniería de Sistemas", "Ingeniería Industrial", "Administración de Empresas", "Contaduría Pública"]
