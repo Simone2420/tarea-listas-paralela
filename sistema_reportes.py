@@ -1,10 +1,11 @@
+from errores import *
 class SistemaReportesAcademico:
     def __init__(self):
         self.codigos_estudiantiles = []
         self.nombres_estudiantes = []
         self.promedios_academicos = []
         self.numero_materias_aprobadas = []
-        self.materias_aprobadas = []
+        self.ubicaciones_semestrales = []
         self.carreras = []
 
     def registrar_datos_estudiante(self,datos: list):
@@ -12,7 +13,7 @@ class SistemaReportesAcademico:
         self.nombres_estudiantes.append(datos[1])
         self.promedios_academicos.append(datos[2])
         self.numero_materias_aprobadas.append(datos[3])
-        self.materias_aprobadas.append(datos[4])
+        self.ubicaciones_semestrales.append(datos[4])
         self.carreras.append(datos[5])
         return "Datos registrados exitosamente."
     def ordenar_por_codigo_estudiantil_burbuja(self):
@@ -25,7 +26,7 @@ class SistemaReportesAcademico:
                     self.nombres_estudiantes[j], self.nombres_estudiantes[j+1] = self.nombres_estudiantes[j+1], self.nombres_estudiantes[j]
                     self.promedios_academicos[j], self.promedios_academicos[j+1] = self.promedios_academicos[j+1], self.promedios_academicos[j]
                     self.numero_materias_aprobadas[j], self.numero_materias_aprobadas[j+1] = self.numero_materias_aprobadas[j+1], self.numero_materias_aprobadas[j]
-                    self.materias_aprobadas[j], self.materias_aprobadas[j+1] = self.materias_aprobadas[j+1], self.materias_aprobadas[j]
+                    self.ubicaciones_semestrales[j], self.ubicaciones_semestrales[j+1] = self.ubicaciones_semestrales[j+1], self.ubicaciones_semestrales[j]
                     self.carreras[j], self.carreras[j+1] = self.carreras[j+1], self.carreras[j]
         return "Datos ordenados por código estudiantil exitosamente."
     def ordenar_por_promedio_academico_mezcla(self):
@@ -66,7 +67,7 @@ class SistemaReportesAcademico:
         self.nombres_estudiantes = [self.nombres_estudiantes[i] for i in indices]
         self.promedios_academicos = [self.promedios_academicos[i] for i in indices]
         self.numero_materias_aprobadas = [self.numero_materias_aprobadas[i] for i in indices]
-        self.materias_aprobadas = [self.materias_aprobadas[i] for i in indices]
+        self.ubicaciones_semestrales = [self.ubicaciones_semestrales[i] for i in indices]
         self.carreras = [self.carreras[i] for i in indices]
 
         return "Datos ordenados por promedio académico exitosamente."
@@ -80,7 +81,7 @@ class SistemaReportesAcademico:
                     "Nombre del Estudiante": self.nombres_estudiantes[mid],
                     "Promedio Académico": self.promedios_academicos[mid],
                     "Número de Materias Aprobadas": self.numero_materias_aprobadas[mid],
-                    "Materias Aprobadas": self.materias_aprobadas[mid],
+                    "Ubicación Semestral": self.ubicaciones_semestrales[mid],
                     "Carrera": self.carreras[mid]
                 }
             elif self.codigos_estudiantiles[mid] < codigo:
@@ -96,7 +97,7 @@ class SistemaReportesAcademico:
                     "Nombre del Estudiante": self.nombres_estudiantes[i],
                     "Promedio Académico": self.promedios_academicos[i],
                     "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
-                    "Materias Aprobadas": self.materias_aprobadas[i],
+                    "Ubicación Semestral": self.ubicaciones_semestrales[i],
                     "Carrera": self.carreras[i]
                 }
         return "Nombre del estudiante no encontrado."
@@ -108,22 +109,34 @@ class SistemaReportesAcademico:
                 "Nombre del Estudiante": self.nombres_estudiantes[i],
                 "Promedio Académico": self.promedios_academicos[i],
                 "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
-                "Materias Aprobadas": self.materias_aprobadas[i],
+                "Ubicación Semestral": self.ubicaciones_semestrales[i],
                 "Carrera": self.carreras[i]
             })
         return estudiantes
     def validar_codigo_estudiantil(self, codigo: str):
-        return codigo.isdigit() and len(codigo) == 8
+        if not (codigo.isdigit() and len(codigo) == 4):
+            raise CodigoEstudiantilError("El código estudiantil debe ser un número de 4 dígitos.")
+        return True
     def validar_nombre_estudiante(self, nombre: str):
-        return all(c.isalpha() or c.isspace() for c in nombre) and len(nombre) > 0
+        if not (all(c.isalpha() or c.isspace() for c in nombre) and len(nombre) > 0):
+            raise NombreEstudianteError("El nombre del estudiante debe contener solo letras y espacios.")
+        return True
     def validar_promedio_academico(self, promedio: float):
-        return 0.0 <= promedio <= 5.0
+        if not (0.0 <= promedio <= 5.0):
+            raise PromedioAcademicoError("El promedio académico debe estar entre 0.0 y 5.0.")
+        return True
     def validar_numero_materias_aprobadas(self, numero: int):
-        return numero >= 0
-    def validar_materias_aprobadas(self, materias: list):
-        return all(isinstance(materia, str) and len(materia) > 0 for materia in materias)
+        if not (numero >= 0):
+            raise NumeroMateriasAprobadasError("El número de materias aprobadas debe ser un entero no negativo.")
+        return True
+    def validar_ubicaciones_semestrales(self, ubicacion_semestral: int):
+        if not (ubicacion_semestral >= 1 and ubicacion_semestral <= 10): 
+            raise UbicacionSemestralError("La ubicación semestral debe estar entre 1 y 10.")
+        return True
     def validar_carrera(self, carrera: str):
-        return carrera in ["Ingeniería de Sistemas", "Ingeniería Industrial", "Administración de Empresas", "Contaduría Pública"]
+        if carrera not in ["Ingeniería de Software", "Enfermería", "Administración de Empresas", "Ingeniería Ambiental"]:
+            raise CarreraError("La carrera debe ser una de las siguientes: Ingeniería de Software, Enfermería, Administración de Empresas, Ingeniería Ambiental.")
+        return True
     def filtrar_por_rango_promedio(self, min_promedio: float, max_promedio: float):
         estudiantes_filtrados = []
         for i, promedio in enumerate(self.promedios_academicos):
@@ -133,7 +146,7 @@ class SistemaReportesAcademico:
                     "Nombre del Estudiante": self.nombres_estudiantes[i],
                     "Promedio Académico": self.promedios_academicos[i],
                     "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
-                    "Materias Aprobadas": self.materias_aprobadas[i],
+                    "Ubicación Semestral": self.ubicaciones_semestrales[i],
                     "Carrera": self.carreras[i]
                 })
         return estudiantes_filtrados
@@ -146,7 +159,7 @@ class SistemaReportesAcademico:
                     "Nombre del Estudiante": self.nombres_estudiantes[i],
                     "Promedio Académico": self.promedios_academicos[i],
                     "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
-                    "Materias Aprobadas": self.materias_aprobadas[i],
+                    "Ubicación Semestral": self.ubicaciones_semestrales[i],
                     "Carrera": self.carreras[i]
                 })
         return estudiantes_filtrados
@@ -170,7 +183,8 @@ class SistemaReportesAcademico:
     def mostrar_top_5_estudiantes(self):
         if not self.promedios_academicos:
             return "No hay datos para mostrar."
-        indices_ordenados = sorted(range(len(self.promedios_academicos)), key=lambda i: self.promedios_academicos[i], reverse=True)
+        self.ordenar_por_promedio_academico_mezcla()
+        indices_ordenados = list(range(len(self.promedios_academicos)))
         top_5 = []
         for i in indices_ordenados[:5]:
             top_5.append({
@@ -178,7 +192,7 @@ class SistemaReportesAcademico:
                 "Nombre del Estudiante": self.nombres_estudiantes[i],
                 "Promedio Académico": self.promedios_academicos[i],
                 "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
-                "Materias Aprobadas": self.materias_aprobadas[i],
+                "Ubicación Semestral": self.ubicaciones_semestrales[i],
                 "Carrera": self.carreras[i]
             })
         return top_5
