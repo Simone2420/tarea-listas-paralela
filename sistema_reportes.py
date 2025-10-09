@@ -124,3 +124,61 @@ class SistemaReportesAcademico:
         return all(isinstance(materia, str) and len(materia) > 0 for materia in materias)
     def validar_carrera(self, carrera: str):
         return carrera in ["Ingeniería de Sistemas", "Ingeniería Industrial", "Administración de Empresas", "Contaduría Pública"]
+    def filtrar_por_rango_promedio(self, min_promedio: float, max_promedio: float):
+        estudiantes_filtrados = []
+        for i, promedio in enumerate(self.promedios_academicos):
+            if min_promedio <= promedio <= max_promedio:
+                estudiantes_filtrados.append({
+                    "Código Estudiantil": self.codigos_estudiantiles[i],
+                    "Nombre del Estudiante": self.nombres_estudiantes[i],
+                    "Promedio Académico": self.promedios_academicos[i],
+                    "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
+                    "Materias Aprobadas": self.materias_aprobadas[i],
+                    "Carrera": self.carreras[i]
+                })
+        return estudiantes_filtrados
+    def filtrar_por_carrera(self, carrera: str):
+        estudiantes_filtrados = []
+        for i, car in enumerate(self.carreras):
+            if car.lower() == carrera.lower():
+                estudiantes_filtrados.append({
+                    "Código Estudiantil": self.codigos_estudiantiles[i],
+                    "Nombre del Estudiante": self.nombres_estudiantes[i],
+                    "Promedio Académico": self.promedios_academicos[i],
+                    "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
+                    "Materias Aprobadas": self.materias_aprobadas[i],
+                    "Carrera": self.carreras[i]
+                })
+        return estudiantes_filtrados
+    def mostrar_estadisticas(self):
+        if not self.promedios_academicos:
+            return "No hay datos para mostrar estadísticas."
+        total_estudiantes = len(self.promedios_academicos)
+        promedio_general = sum(self.promedios_academicos) / total_estudiantes
+        max_promedio = max(self.promedios_academicos)
+        min_promedio = min(self.promedios_academicos)
+        estudiantes_con_max_promedio = [self.nombres_estudiantes[i] for i, p in enumerate(self.promedios_academicos) if p == max_promedio]
+        estudiantes_con_min_promedio = [self.nombres_estudiantes[i] for i, p in enumerate(self.promedios_academicos) if p == min_promedio]
+        return {
+            "Total de Estudiantes": total_estudiantes,
+            "Promedio General": promedio_general,
+            "Máximo Promedio": max_promedio,
+            "Estudiantes con Máximo Promedio": estudiantes_con_max_promedio,
+            "Mínimo Promedio": min_promedio,
+            "Estudiantes con Mínimo Promedio": estudiantes_con_min_promedio
+        }
+    def mostrar_top_5_estudiantes(self):
+        if not self.promedios_academicos:
+            return "No hay datos para mostrar."
+        indices_ordenados = sorted(range(len(self.promedios_academicos)), key=lambda i: self.promedios_academicos[i], reverse=True)
+        top_5 = []
+        for i in indices_ordenados[:5]:
+            top_5.append({
+                "Código Estudiantil": self.codigos_estudiantiles[i],
+                "Nombre del Estudiante": self.nombres_estudiantes[i],
+                "Promedio Académico": self.promedios_academicos[i],
+                "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
+                "Materias Aprobadas": self.materias_aprobadas[i],
+                "Carrera": self.carreras[i]
+            })
+        return top_5

@@ -23,13 +23,13 @@ def main():
             nombre = input("Ingrese el nombre del estudiante: ")
             promedio = float(input("Ingrese el promedio académico: "))
             num_materias = int(input("Ingrese el número de materias aprobadas: "))
-            materias = input("Ingrese las materias aprobadas (separadas por comas): ").split(',')
+            materias_aprobadas = input("Ingrese las materias aprobadas (separadas por comas): ").split(',')
             carrera = input("Ingrese la carrera: ")
-            datos = [codigo, nombre, promedio, num_materias, materias, carrera]
+            datos = [codigo, nombre, promedio, num_materias, materias_aprobadas, carrera]
             print(sistema.registrar_datos_estudiante(datos))
 
         elif opcion == '2':
-            sistema.mostrar_todos_estudiantes()
+            print(sistema.mostrar_todos_estudiantes())
 
         elif opcion == '3':
             print(sistema.ordenar_por_codigo_estudiantil_burbuja())
