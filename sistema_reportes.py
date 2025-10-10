@@ -71,19 +71,19 @@ class SistemaReportesAcademico:
         self.carreras = [self.carreras[i] for i in indices]
 
         return "Datos ordenados por promedio académico exitosamente."
-    def buscar_por_codigo_estudiantil_binaria(self, codigo: str):
+    def buscar_por_codigo_estudiantil_binaria(self, codigo: int):
         left, right = 0, len(self.codigos_estudiantiles) - 1
         while left <= right:
             mid = (left + right) // 2
             if self.codigos_estudiantiles[mid] == codigo:
-                return {
+                return [{
                     "Código Estudiantil": self.codigos_estudiantiles[mid],
                     "Nombre del Estudiante": self.nombres_estudiantes[mid],
                     "Promedio Académico": self.promedios_academicos[mid],
                     "Número de Materias Aprobadas": self.numero_materias_aprobadas[mid],
                     "Ubicación Semestral": self.ubicaciones_semestrales[mid],
                     "Carrera": self.carreras[mid]
-                }
+                }]
             elif self.codigos_estudiantiles[mid] < codigo:
                 left = mid + 1
             else:
@@ -92,14 +92,14 @@ class SistemaReportesAcademico:
     def buscar_por_nombre(self, nombre: str): 
         for i, nom in enumerate(self.nombres_estudiantes):
             if nom.lower() == nombre.lower():
-                return {
+                return [{
                     "Código Estudiantil": self.codigos_estudiantiles[i],
                     "Nombre del Estudiante": self.nombres_estudiantes[i],
                     "Promedio Académico": self.promedios_academicos[i],
                     "Número de Materias Aprobadas": self.numero_materias_aprobadas[i],
                     "Ubicación Semestral": self.ubicaciones_semestrales[i],
                     "Carrera": self.carreras[i]
-                }
+                }]
         return "Nombre del estudiante no encontrado."
     def mostrar_todos_estudiantes(self):
         estudiantes = []
@@ -172,14 +172,14 @@ class SistemaReportesAcademico:
         min_promedio = min(self.promedios_academicos)
         estudiantes_con_max_promedio = [self.nombres_estudiantes[i] for i, p in enumerate(self.promedios_academicos) if p == max_promedio]
         estudiantes_con_min_promedio = [self.nombres_estudiantes[i] for i, p in enumerate(self.promedios_academicos) if p == min_promedio]
-        return {
-            "Total de Estudiantes": total_estudiantes,
-            "Promedio General": promedio_general,
-            "Máximo Promedio": max_promedio,
-            "Estudiantes con Máximo Promedio": estudiantes_con_max_promedio,
-            "Mínimo Promedio": min_promedio,
-            "Estudiantes con Mínimo Promedio": estudiantes_con_min_promedio
-        }
+        return f"""
+            "Total de Estudiantes": {total_estudiantes},
+            "Promedio General": {promedio_general},
+            "Máximo Promedio": {max_promedio},
+            "Estudiantes con Máximo Promedio": {estudiantes_con_max_promedio},
+            "Mínimo Promedio": {min_promedio},
+            "Estudiantes con Mínimo Promedio": {estudiantes_con_min_promedio}
+        """
     def mostrar_top_5_estudiantes(self):
         if not self.promedios_academicos:
             return "No hay datos para mostrar."

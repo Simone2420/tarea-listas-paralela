@@ -1,5 +1,6 @@
 from sistema_reportes import SistemaReportesAcademico
 import os
+import random
 def refrescar_pantalla():
     os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -16,9 +17,24 @@ def presentar_en_tablas(datos: list[dict]):
     # Imprimir las filas
     for fila in datos:
         print(" | ".join(str(valor).center(20) for valor in fila.values()))
-
+def crear_lista_aleatoria():
+    nombres = ["Ana", "Luis", "Carlos", "María", "Jorge", "Sofía", "Miguel", "Lucía", "Pedro", "Elena"]
+    carreras = ["Ingeniería de Software", "Enfermería", "Administración de Empresas", "Ingeniería Ambiental"]
+    lista = []
+    for _ in range(10):
+        codigo = random.randint(1000, 9999)
+        nombre = random.choice(nombres)
+        nombres.remove(nombre)  # Evitar nombres repetidos
+        promedio = round(random.uniform(0, 5), 2)
+        num_materias = random.randint(1, 10)
+        ubicacion_semestral = random.randint(1, 10)
+        carrera = random.choice(carreras)
+        lista.append([codigo, nombre, promedio, num_materias, ubicacion_semestral, carrera])
+    return lista
 def main():
     sistema = SistemaReportesAcademico()
+    for datos in crear_lista_aleatoria():
+        sistema.registrar_datos_estudiante(datos)
     while True:
         try:
             print("\nMenú de opciones:")
@@ -104,27 +120,40 @@ def main():
                 print(sistema.ordenar_por_promedio_academico_mezcla())
 
             elif opcion == '5':
-                codigo = input("Ingrese el código estudiantil a buscar: ")
-                sistema.buscar_por_codigo_estudiantil_binaria(codigo)
+                codigo = int(input("Ingrese el código estudiantil a buscar: "))
+                resultado = sistema.buscar_por_codigo_estudiantil_binaria(codigo)
+                if isinstance(resultado, str):
+                    print(resultado)
+                else:
+                    presentar_en_tablas(resultado)
+                
 
             elif opcion == '6':
                 nombre = input("Ingrese el nombre del estudiante a buscar: ")
-                sistema.buscar_por_nombre(nombre)
+                resultado = sistema.buscar_por_nombre(nombre)
+                if isinstance(resultado, str):
+                    print(resultado)
+                else:
+                    presentar_en_tablas(resultado)
 
             elif opcion == '7':
                 min_promedio = float(input("Ingrese el promedio mínimo: "))
                 max_promedio = float(input("Ingrese el promedio máximo: "))
-                sistema.filtrar_por_rango_promedio(min_promedio, max_promedio)
+                presentar_en_tablas(sistema.filtrar_por_rango_promedio(min_promedio, max_promedio))
 
             elif opcion == '8':
+                print("Carreras disponibles:")
+                carreras_disponibles = list(set(sistema.carreras))
+                for carrera in carreras_disponibles:
+                    print(f"- {carrera}")
                 carrera = input("Ingrese la carrera a filtrar: ")
-                sistema.filtrar_por_carrera(carrera)
+                presentar_en_tablas(sistema.filtrar_por_carrera(carrera))
 
             elif opcion == '9':
-                sistema.mostrar_estadisticas()
+                print(sistema.mostrar_estadisticas())
 
             elif opcion == '10':
-                sistema.mostrar_top_5_estudiantes()
+                presentar_en_tablas(sistema.mostrar_top_5_estudiantes())
             elif opcion == '11':
                 print("Saliendo del programa.")
                 break
