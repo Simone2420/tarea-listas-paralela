@@ -72,6 +72,7 @@ class SistemaReportesAcademico:
 
         return "Datos ordenados por promedio académico exitosamente."
     def buscar_por_codigo_estudiantil_binaria(self, codigo: int):
+        self.ordenar_por_codigo_estudiantil_burbuja()
         left, right = 0, len(self.codigos_estudiantiles) - 1
         while left <= right:
             mid = (left + right) // 2
