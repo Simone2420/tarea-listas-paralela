@@ -115,7 +115,7 @@ class SistemaReportesAcademico:
             })
         return estudiantes
     def validar_codigo_estudiantil(self, codigo: str):
-        if not (codigo.isdigit() and len(codigo) == 4):
+        if not (codigo.isdigit() and len(codigo) == 4 and int(codigo) not in self.codigos_estudiantiles):
             raise CodigoEstudiantilError("El código estudiantil debe ser un número de 4 dígitos.")
         return True
     def validar_nombre_estudiante(self, nombre: str):
