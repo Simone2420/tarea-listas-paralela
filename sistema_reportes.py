@@ -1,5 +1,12 @@
 from errores import *
 class SistemaReportesAcademico:
+    codigos_estudiantiles = []
+    nombres_estudiantes = []
+    promedios_academicos = []
+    numero_materias_aprobadas = []
+    ubicaciones_semestrales = []
+    carreras = []
+
     def __init__(self):
         self.codigos_estudiantiles = []
         self.nombres_estudiantes = []
@@ -21,7 +28,6 @@ class SistemaReportesAcademico:
         for i in range(n):
             for j in range(0, n-i-1):
                 if self.codigos_estudiantiles[j] > self.codigos_estudiantiles[j+1]:
-                    # Intercambiar en todas las listas
                     self.codigos_estudiantiles[j], self.codigos_estudiantiles[j+1] = self.codigos_estudiantiles[j+1], self.codigos_estudiantiles[j]
                     self.nombres_estudiantes[j], self.nombres_estudiantes[j+1] = self.nombres_estudiantes[j+1], self.nombres_estudiantes[j]
                     self.promedios_academicos[j], self.promedios_academicos[j+1] = self.promedios_academicos[j+1], self.promedios_academicos[j]
@@ -29,48 +35,65 @@ class SistemaReportesAcademico:
                     self.ubicaciones_semestrales[j], self.ubicaciones_semestrales[j+1] = self.ubicaciones_semestrales[j+1], self.ubicaciones_semestrales[j]
                     self.carreras[j], self.carreras[j+1] = self.carreras[j+1], self.carreras[j]
         return "Datos ordenados por código estudiantil exitosamente."
-    def ordenar_por_promedio_academico_mezcla(self):
-        def merge_sort(indices):
-            if len(indices) > 1:
-                mid = len(indices) // 2
-                L = indices[:mid]
-                R = indices[mid:]
+    
+    def ordenamiento_mezcla(self,promedios_academicos, codigos_estudiantiles, nombres_estudiantes,
+                             numero_materias_aprobadas, ubicaciones_semestrales, carreras):
+        if len(promedios_academicos) > 1:
 
-                merge_sort(L)
-                merge_sort(R)
-
-                i = j = k = 0
-
-                while i < len(L) and j < len(R):
-                    if self.promedios_academicos[L[i]] < self.promedios_academicos[R[j]]:
-                        indices[k] = L[i]
-                        i += 1
-                    else:
-                        indices[k] = R[j]
-                        j += 1
-                    k += 1
-
-                while i < len(L):
-                    indices[k] = L[i]
+            mitad = len(promedios_academicos) // 2
+            izquierda_promedios, derecha_promedios = promedios_academicos[:mitad], promedios_academicos[mitad:]
+            izquierda_codigos, derecha_codigos = codigos_estudiantiles[:mitad], codigos_estudiantiles[mitad:]
+            izquierda_nombres, derecha_nombres = nombres_estudiantes[:mitad], nombres_estudiantes[mitad:]
+            izquierda_materias, derecha_materias = numero_materias_aprobadas[:mitad], numero_materias_aprobadas[mitad:]
+            izquierda_ubicaciones, derecha_ubicaciones = ubicaciones_semestrales[:mitad], ubicaciones_semestrales[mitad:]
+            izquierda_carreras, derecha_carreras = carreras[:mitad], carreras[mitad:]
+            self.ordenamiento_mezcla(izquierda_promedios, izquierda_codigos, izquierda_nombres,
+                                     izquierda_materias, izquierda_ubicaciones, izquierda_carreras)
+            self.ordenamiento_mezcla(derecha_promedios, derecha_codigos, derecha_nombres,
+                                     derecha_materias, derecha_ubicaciones, derecha_carreras)
+            i = j = k = 0
+            while i < len(izquierda_promedios) and j < len(derecha_promedios):
+                if izquierda_promedios[i] < derecha_promedios[j]:
+                    promedios_academicos[k] = izquierda_promedios[i]
+                    codigos_estudiantiles[k] = izquierda_codigos[i]
+                    nombres_estudiantes[k] = izquierda_nombres[i]
+                    numero_materias_aprobadas[k] = izquierda_materias[i]
+                    ubicaciones_semestrales[k] = izquierda_ubicaciones[i]
+                    carreras[k] = izquierda_carreras[i]
                     i += 1
-                    k += 1
-
-                while j < len(R):
-                    indices[k] = R[j]
+                else:
+                    promedios_academicos[k] = derecha_promedios[j]
+                    codigos_estudiantiles[k] = derecha_codigos[j]
+                    nombres_estudiantes[k] = derecha_nombres[j]
+                    numero_materias_aprobadas[k] = derecha_materias[j]
+                    ubicaciones_semestrales[k] = derecha_ubicaciones[j]
+                    carreras[k] = derecha_carreras[j]
                     j += 1
-                    k += 1
+                k += 1
+            while i < len(izquierda_promedios):
+                promedios_academicos[k] = izquierda_promedios[i]
+                codigos_estudiantiles[k] = izquierda_codigos[i]
+                nombres_estudiantes[k] = izquierda_nombres[i]
+                numero_materias_aprobadas[k] = izquierda_materias[i]
+                ubicaciones_semestrales[k] = izquierda_ubicaciones[i]
+                carreras[k] = izquierda_carreras[i]
+                i += 1
+                k += 1
+            while j < len(derecha_promedios):
+                promedios_academicos[k] = derecha_promedios[j]
+                codigos_estudiantiles[k] = derecha_codigos[j]
+                nombres_estudiantes[k] = derecha_nombres[j]
+                numero_materias_aprobadas[k] = derecha_materias[j]
+                ubicaciones_semestrales[k] = derecha_ubicaciones[j]
+                carreras[k] = derecha_carreras[j]
+                j += 1
+                k += 1
 
-        indices = list(range(len(self.promedios_academicos)))
-        merge_sort(indices)
-
-        self.codigos_estudiantiles = [self.codigos_estudiantiles[i] for i in indices]
-        self.nombres_estudiantes = [self.nombres_estudiantes[i] for i in indices]
-        self.promedios_academicos = [self.promedios_academicos[i] for i in indices]
-        self.numero_materias_aprobadas = [self.numero_materias_aprobadas[i] for i in indices]
-        self.ubicaciones_semestrales = [self.ubicaciones_semestrales[i] for i in indices]
-        self.carreras = [self.carreras[i] for i in indices]
-
+    def ordenar_por_promedio_academico_mezcla(self):
+        self.ordenamiento_mezcla(self.promedios_academicos, self.codigos_estudiantiles, self.nombres_estudiantes,
+                                 self.numero_materias_aprobadas, self.ubicaciones_semestrales, self.carreras)
         return "Datos ordenados por promedio académico exitosamente."
+
     def buscar_por_codigo_estudiantil_binaria(self, codigo: int):
         self.ordenar_por_codigo_estudiantil_burbuja()
         left, right = 0, len(self.codigos_estudiantiles) - 1
@@ -126,9 +149,11 @@ class SistemaReportesAcademico:
         if not (0.0 <= promedio <= 5.0):
             raise PromedioAcademicoError("El promedio académico debe estar entre 0.0 y 5.0.")
         return True
-    def validar_numero_materias_aprobadas(self, numero: int):
+    def validar_numero_materias_aprobadas(self, numero: int, ubicacion_semestral: int):
         if not (numero >= 0):
             raise NumeroMateriasAprobadasError("El número de materias aprobadas debe ser un entero no negativo.")
+        elif (numero > ubicacion_semestral * 6 or numero < (ubicacion_semestral) * 6):
+            raise NumeroMateriasAprobadasError("El número de materias aprobadas debe ser proporcional segun el semestre")
         return True
     def validar_ubicaciones_semestrales(self, ubicacion_semestral: int):
         if not (ubicacion_semestral >= 1 and ubicacion_semestral <= 10): 
@@ -187,7 +212,7 @@ class SistemaReportesAcademico:
         self.ordenar_por_promedio_academico_mezcla()
         indices_ordenados = list(range(len(self.promedios_academicos)))
         top_5 = []
-        for i in indices_ordenados[:5]:
+        for i in indices_ordenados[:4:-1]:
             top_5.append({
                 "Código Estudiantil": self.codigos_estudiantiles[i],
                 "Nombre del Estudiante": self.nombres_estudiantes[i],

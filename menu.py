@@ -20,14 +20,16 @@ def presentar_en_tablas(datos: list[dict]):
 def crear_lista_aleatoria():
     nombres = ["Ana", "Luis", "Carlos", "María", "Jorge", "Sofía", "Miguel", "Lucía", "Pedro", "Elena"]
     carreras = ["Ingeniería de Software", "Enfermería", "Administración de Empresas", "Ingeniería Ambiental"]
+    codigos = [1212,2123,1111,2345,8900,5000,7777,8888,9999,1234]
     lista = []
     for _ in range(10):
-        codigo = random.randint(1000, 9999)
+        codigo = random.choice(codigos)
+        codigos.remove(codigo)
         nombre = random.choice(nombres)
-        nombres.remove(nombre)  # Evitar nombres repetidos
+        nombres.remove(nombre) 
         promedio = round(random.uniform(0, 5), 2)
-        num_materias = random.randint(1, 10)
         ubicacion_semestral = random.randint(1, 10)
+        num_materias = random.randint((ubicacion_semestral - 1)*6 + 1, (ubicacion_semestral )*6)
         carrera = random.choice(carreras)
         lista.append([codigo, nombre, promedio, num_materias, ubicacion_semestral, carrera])
     return lista
@@ -53,6 +55,8 @@ def main():
             opcion = input("Seleccione una opción: ")
             refrescar_pantalla()
             if opcion == '1':
+                ubicacion_semestral = 0
+                num_materias = -1
                 try:
                     while True:
                         try:
@@ -77,17 +81,9 @@ def main():
                             promedio = float(input("Ingrese el promedio académico: "))
                             sistema.validar_promedio_academico(promedio)
                             break
-                        except ValueError:
-                            print("Debe ingresar un número válido.")
-
-                    while True:
-                        try:
-                            num_materias = int(input("Ingrese el número de materias aprobadas: "))
-                            sistema.validar_numero_materias_aprobadas(num_materias)
-                            break
-                        except ValueError:
-                            print("Debe ingresar un número entero válido.")
-
+                        except Exception as e:
+                            print(f"Error en la entrada de datos: {e}")
+                            continue
                     while True:
                         try:
                             ubicacion_semestral = int(input("Ingrese la ubicación semestral (1-10): "))
@@ -96,9 +92,21 @@ def main():
                         except Exception as e:
                             print(f"Error en la entrada de datos: {e}")
                             continue
+                    while True:
+                        try:
+                            num_materias = int(input("Ingrese el número de materias aprobadas: "))
+                            sistema.validar_numero_materias_aprobadas(num_materias, ubicacion_semestral)
+                            break
+                        except Exception as e:
+                            print(f"Error en la entrada de datos: {e}")
+                            continue
 
                     while True:
                         try:
+                            print("Carreras disponibles:")
+                            carreras_disponibles = list(set(sistema.carreras))
+                            for carrera in carreras_disponibles:
+                                print(f"- {carrera}")
                             carrera = input("Ingrese la carrera: ")
                             if sistema.validar_carrera(carrera):
                                 break
